@@ -349,7 +349,12 @@ export default function ExecutiveBrief() {
 
         <button
           onClick={generateBrief}
-          disabled={loading}
+          disabled={
+            loading ||
+            (typeof window !== "undefined" &&
+              window.location.hostname !== "localhost" &&
+              window.location.hostname !== "127.0.0.1")
+          }
           className="mt-5 flex items-center gap-2 rounded-lg bg-indigo-600 px-5 py-3 text-sm font-medium text-white hover:bg-indigo-700 disabled:opacity-50"
         >
           {loading ? (
@@ -364,7 +369,7 @@ export default function ExecutiveBrief() {
         </button>
 
         <p className="mt-3 text-xs text-slate-400">
-          Local development feature · Requires Ollama
+          Live generation is disabled in the public demo. Local development feature · Requires Ollama
           and Qwen 2.5. The prepared brief above remains
           available without a model connection.
         </p>
